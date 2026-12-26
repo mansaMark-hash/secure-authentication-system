@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Set up MFA{% endblock %}
+{% block content %}
+<p class="eyebrow">MFA ENROLLMENT</p>
+<h2>Register your authenticator</h2>
+<p>In an authenticator app, add a time-based account named Auth Lab: {{ username }}. Enter this setup key manually. Choose SHA-1, six digits, and a 30-second period if asked.</p>
+<code class="setup-key">{{ setup_key }}</code>
+<p>Keep this key private. It is displayed only while the account is awaiting enrollment.</p>
+<form method="post">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label for="code">Six-digit code</label>
+  <input id="code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+  <button>Verify &amp; finish</button>
+</form>
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="secondary">Cancel</button></form>
+{% endblock %}

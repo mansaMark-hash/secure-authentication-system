@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Verify MFA{% endblock %}
+{% block content %}
+<p class="eyebrow">STEP 02 / 02</p>
+<h2>Verify your identity</h2>
+<p>Enter a fresh six-digit code from your authenticator app.</p>
+<form method="post">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label for="code">Authenticator code</label>
+  <input id="code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+  <button>Verify code</button>
+</form>
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="secondary">Cancel</button></form>
+{% endblock %}

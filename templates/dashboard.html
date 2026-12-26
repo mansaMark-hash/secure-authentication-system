@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Protected dashboard{% endblock %}
+{% block content %}
+<p class="eyebrow success">● ACCESS GRANTED</p>
+<h2>Welcome, {{ username }}</h2>
+<p>You completed both authentication factors. This page requires a valid authenticated session.</p>
+<ul class="checklist">
+<li>✓ Password verified (or created at enrollment)</li>
+<li>✓ Authenticator code verified</li>
+<li>✓ Server-side session rotated</li>
+</ul>
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Sign out</button></form>
+{% endblock %}

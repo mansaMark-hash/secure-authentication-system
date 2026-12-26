@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Auth Lab{% endblock %} · Auth Lab</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header><a href="{{ url_for('home') }}" class="brand"><span class="mark" aria-hidden="true">◆</span> AUTH LAB</a>
+  <span class="badge">LOCAL SECURITY DEMO</span></header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">IDENTITY &amp; ACCESS CONTROL</p>
+      <h1>Security by layers.</h1>
+      <p>Explore the password and authenticator-code steps that protect a local account.</p>
+      <ol><li>Salted scrypt password hashing</li><li>Time-based one-time passwords</li><li>Rotating server-side sessions</li></ol>
+    </section>
+    <section class="panel" aria-label="Authentication">
+      {% if message %}<p role="alert" class="alert">{{ message }}</p>{% endif %}
+      {% block content %}{% endblock %}
+      <p class="note">Use a fictional account and a password you do not use anywhere else.</p>
+    </section>
+  </main>
+  <footer>Educational prototype · No production deployment · No telemetry</footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<p class="eyebrow">NEW ACCOUNT</p>
+<h2>Create account</h2>
+<p>Choose fictional credentials for this demonstration.</p>
+<form method="post">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label for="username">Username</label>
+  <input id="username" name="username" maxlength="32" minlength="3" autocomplete="username" required aria-describedby="username-help">
+  <small id="username-help">3–32 letters, digits, periods, underscores or hyphens; start with a letter or digit.</small>
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+  <small>12–128 characters. Do not reuse a real password.</small>
+  <label for="confirmation">Confirm password</label>
+  <input id="confirmation" name="confirmation" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+  <button>Create &amp; set up MFA</button>
+</form>
+<p><a href="{{ url_for('login') }}">Back to sign in</a></p>
+{% endblock %}

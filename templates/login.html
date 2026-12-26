@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<p class="eyebrow">STEP 01 / 02</p>
+<h2>Sign in</h2>
+<p>Enter your lab credentials to begin.</p>
+<form method="post">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label for="username">Username</label>
+  <input id="username" name="username" maxlength="32" autocomplete="username" required>
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" maxlength="128" autocomplete="current-password" required>
+  <button>Continue</button>
+</form>
+<p>New here? <a href="{{ url_for('register') }}">Create a local account</a></p>
+{% endblock %}
